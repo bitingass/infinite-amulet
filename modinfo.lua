@@ -2,7 +2,7 @@
 name = "infinite Amulet"
 description = "infinite Amulet"
 author = "Frankie Zhang"
-version = "1.0.1" -- This is the version of the template. Change it to your own number.
+version = "1.0.2"
 
 -- This is the URL name of the mod's thread on the forum; the part after the ? and before the first & in the url
 forumthread = ""

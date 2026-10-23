@@ -7,9 +7,19 @@ for _, name in ipairs(all_amulet) do
         end
 
         if inst.components.finiteuses then
-            inst.components.finiteuses:SetMaxUses(math.huge)
-            inst.components.finiteuses:SetUses(math.huge)
-            inst.components.finiteuses.Use = function() end
+            local finiteuses = inst.components.finiteuses
+            -- Keep the prefab's finite maximum: infinity / infinity becomes NaN.
+            -- Ruins chest traps read and write this percentage, so NaN can enter
+            -- the player save and prevent the entire inventory from loading.
+            local old_setuses = finiteuses.SetUses
+            finiteuses.SetUses = function(self, uses)
+                if uses ~= uses or uses == math.huge or uses == -math.huge then
+                    uses = self.total
+                end
+                return old_setuses(self, uses)
+            end
+            finiteuses:SetUses(finiteuses.total)
+            finiteuses.Use = function() end
         end
 
         if inst.components.fueled then
