@@ -1,6 +1,2 @@
-# Generated Workshop metadata and local development files.
 mod.manifest
-__pycache__/
-.venv/
-*.pyc
 dist/
